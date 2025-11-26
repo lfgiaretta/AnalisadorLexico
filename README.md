@@ -1,6 +1,8 @@
 # Analisador Léxico
 
-> TDE de Linguagens Formais implementado com **React + TypeScript + Vite** - WEB.
+BERNARDO BATISTELLI E LUÍS FELIPE MONTINI GIARETTA
+
+> TDE de Linguagens Formais implementado com **React + TypeScript + Vite** - WEB. Fizemos deploy do projeto pra facilitar os testes
 
 ## Como funciona o nosso trabalho
 
@@ -67,3 +69,7 @@ Ao final, temos a matriz de transição entre o estado e o símbolo, podendo ser
 - `src/components/TransitionMatrixView.tsx`: matriz completa com destaque das transições visitadas e da última leitura.
 - `src/components/TokenResult.tsx`: mostra estado final atual e se o token já é aceito.
 - `src/components/TokenHistory.tsx`: histórico dos tokens finalizados.
+
+### Arquivo chave do projeto - LEXICALDFA.TS
+
+O autômato finito determinístico implementado no arquivo lexicalDfa.ts é o arquivo chave do analisador léxico, projetado para reconhecer verbos terminados em "ar", "er" ou "ir". Ele opera através de um conjunto de estados (q0 a q8) que funcionam como uma memória de contexto imediato. O estado inicial q0 representa o ponto de partida, enquanto os estados q1, q2 e q3 memorizam, respectivamente, a leitura das vogais 'a', 'e' e 'i', preparando o autômato para uma possível terminação válida. O estado q4 atua como um estado intermediário para qualquer outra letra que não inicie um sufixo válido. Se o autômato estiver em q1, q2 ou q3 e receber a letra 'r', ele transita para os estados finais de aceitação q5 (ar), q6 (er) ou q7 (ir). Caso a palavra continue após atingir um estado final, o autômato reavalia o novo símbolo e retorna a um estado de memória ou intermediário, garantindo que apenas palavras que efetivamente terminem com os sufixos corretos sejam aceitas. Toda essa lógica é pré-calculada em uma matriz, permitindo que a função evaluateToken processe a entrada do usuário de forma instantânea e determinística, consultando a tabela para decidir o próximo estado a cada caractere digitado.
